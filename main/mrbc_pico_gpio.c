@@ -39,7 +39,7 @@ void mrbc_pico_gpio_init(mrb_vm* vm, mrb_value* v, int argc)
 void mrbc_pico_gpio_set_dir(mrb_vm* vm, mrb_value* v, int argc)
 {
   int pin = GET_INT_ARG(1);
-  int out = GET_INT_ARG(2) != 0; // bool
+  int out = GET_INT_ARG(2) != 0;
   gpio_set_dir(pin, out);
 }
 
@@ -53,8 +53,8 @@ void mrbc_pico_gpio_set_dir(mrb_vm* vm, mrb_value* v, int argc)
 void mrbc_pico_gpio_set_pulls(mrb_vm* vm, mrb_value* v, int argc)
 {
   int pin = GET_INT_ARG(1);
-  int pullup = GET_INT_ARG(2) != 0; // bool
-  int pulldown = GET_INT_ARG(3) != 0; // bool
+  int pullup = GET_INT_ARG(2) != 0;
+  int pulldown = GET_INT_ARG(3) != 0;
   gpio_set_pulls(pin, pullup, pulldown);
 }
 
@@ -136,7 +136,7 @@ static void mrbc_pico_default_led_controlled_by_cyw43(mrb_vm* vm, mrb_value* v, 
 */
 void mrbc_pico_gpio_gem_init(struct VM* vm)
 {
-  // Rubyのメソッド定義（Objectクラスに追加）
+  // Rubyのメソッド定義
   mrbc_define_method(0, mrbc_class_object, "mrbc_pico_gpio_init", mrbc_pico_gpio_init);
   mrbc_define_method(0, mrbc_class_object, "mrbc_pico_gpio_set_dir", mrbc_pico_gpio_set_dir);
   mrbc_define_method(0, mrbc_class_object, "mrbc_pico_gpio_set_pulls", mrbc_pico_gpio_set_pulls);

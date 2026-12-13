@@ -18,7 +18,7 @@ enum mrbwrite_command_t {
   MRBWRITE_VERIFY = 9 // バイトコード検証 [DEPRECATED] mrbwrite v1.3で削除
 };
 
-// mrbwrite_get_cmd(timeout_us, size, crc) ユーザー入力のコマンド番号取得
+// ユーザー入力のコマンド番号取得
 int mrbwrite_get_cmd(uint32_t timeout_us, uint32_t *size, int32_t *crc);
 
 // バイトコードのヘキサダンプ表示

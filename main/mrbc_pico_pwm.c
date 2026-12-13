@@ -36,7 +36,7 @@ void mrbc_pico_pwm_gpio_to_slice_num(mrb_vm* vm, mrb_value* v, int argc)
 void mrbc_pico_pwm_set_enabled(mrb_vm* vm, mrb_value* v, int argc)
 {
   int slice_num = GET_INT_ARG(1);
-  int enabled = GET_INT_ARG(2) != 0; // bool
+  int enabled = GET_INT_ARG(2) != 0;
   pwm_set_enabled(slice_num, enabled);
 }
 
@@ -99,7 +99,7 @@ void mrbc_pico_clock_get_hz(mrb_vm* vm, mrb_value* v, int argc)
 */
 void mrbc_pico_pwm_gem_init(struct VM* vm)
 {
-  // Rubyのメソッド定義（Objectクラスに追加）
+  // Rubyのメソッド定義
   mrbc_define_method(0, mrbc_class_object, "mrbc_pico_pwm_gpio_to_slice_num", mrbc_pico_pwm_gpio_to_slice_num);
   mrbc_define_method(0, mrbc_class_object, "mrbc_pico_pwm_set_enabled", mrbc_pico_pwm_set_enabled);
   mrbc_define_method(0, mrbc_class_object, "mrbc_pico_pwm_set_clkdiv", mrbc_pico_pwm_set_clkdiv);

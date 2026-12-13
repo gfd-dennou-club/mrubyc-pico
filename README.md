@@ -29,6 +29,7 @@ Ruby実行中，または終了後にボードのUSB（UART）へBreak信号が�
 | ADC | アナログ入力 | ○ |
 | I2C | I2C通信 | ○ |
 | UART | UART通信 | ○ |
+| SPI | SPI通信 | ○ |
 | BOOTSEL | BOOTSELボタン読み取り | - |
 
 ## ビルド

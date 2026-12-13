@@ -33,6 +33,7 @@ target_sources(main PUBLIC
   main/mrbc_pico_adc.c
   main/mrbc_pico_i2c.c
   main/mrbc_pico_uart.c
+  main/mrbc_pico_spi.c
   main/mrbc_pico_bootsel.c
   main/mrbc_pico_break.c
   main/bootsel.c
@@ -71,6 +72,7 @@ target_link_libraries(main
   hardware_adc
   hardware_i2c
   hardware_uart
+  hardware_spi
 )
 
 # CYW43サポート（Pico W / Pico 2 W）
