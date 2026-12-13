@@ -15,8 +15,8 @@
 #   # デバイスアドレス0x45に2バイト書き込み
 #   i2c.write(0x45, 0x30, 0xa2)
 class I2C
-  # GPIOの機能定数（I2C用）
-  GPIO_FUNC_I2C = 3 # C: enum gpio_function_rp2040, gpio_function_rp2350 { GPIO_FUNC_I2C = 3 }
+  # GPIOの機能定数
+  GPIO_FUNC_I2C = 3
 
   attr_reader :unit, :frequency, :scl_pin, :sda_pin
 
@@ -28,13 +28,9 @@ class I2C
   # @param scl_pin [Integer] SCLピン番号（デフォルト: 5）
   # @param sda_pin [Integer] SDAピン番号（デフォルト: 4）
   #
-  # RP2040 I2C対応ピン:
-  #   I2C0: SDA=0,4,8,12,16,20  | SCL=1,5,9,13,17,21
-  #   I2C1: SDA=2,6,10,14,18,26 | SCL=3,7,11,15,19,27
-  #
-  # RP2350 I2C対応ピン:
-  #   I2C0: SDA=0,4,8,12,16,20,24,28 | SCL=1,5,9,13,17,21,25,29
-  #   I2C1: SDA=2,6,10,14,18,22,26   | SCL=3,7,11,15,19,23,27
+  # RP2040/RP2350 I2C対応ピン（ボードが使用するGPIO23〜25,29を除く）:
+  #   I2C0: SDA=0,4,8,12,16,20,28  | SCL=1,5,9,13,17,21
+  #   I2C1: SDA=2,6,10,14,18,22,26 | SCL=3,7,11,15,19,27
   #
   # @example
   #   i2c = I2C.new
@@ -48,8 +44,7 @@ class I2C
   def initialize(id = 0, frequency: 100_000, freq: nil, scl_pin: nil, sda_pin: nil)
     @unit = id.to_i
 
-    # 周波数の決定（freqとfrequencyの両方が指定された場合はfrequencyを優先）
-    # RP2040/RP2350のI2CはFast Mode Plus（最大1MHz）まで対応
+    # 周波数はFast Mode Plus（最大1MHz）まで対応
     # @see https://picodocs.pinout.xyz/group__hardware__i2c.html
     @frequency = (freq || frequency).to_i.clamp(1, 1_000_000)
 
@@ -94,7 +89,7 @@ class I2C
       write_data = ""
       param.each { |p| write_data << p.to_i.chr }
       result = mrbc_pico_i2c_write_blocking(@unit, i2c_adrs_7, write_data, 1)
-      return "" if result < 0  # エラー時は空文字列を返す
+      return "" if result < 0
     end
 
     # 全バイトを1トランザクションで読み込む
@@ -104,7 +99,7 @@ class I2C
   # I2Cデバイスへのデータの書き込み
   #
   # @param i2c_adrs_7 [Integer] 7ビットI2Cアドレス
-  # @param outputs [Array<Integer>, Integer] 書き込むデータ（整数または配列）
+  # @param outputs [Array<Integer>, Integer] 書き込むデータ
   #
   # @return [Integer] 書き込んだバイト数．エラーの場合は負の値
   #

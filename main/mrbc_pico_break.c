@@ -34,6 +34,6 @@ void tud_cdc_send_break_cb(uint8_t itf, uint16_t duration_ms) {
 void mrbc_pico_break_gem_init(struct VM* vm) {
   (void)vm;
 
-  // 有効化（0 → 1）
+  // 有効化
   mode = 1;
 }

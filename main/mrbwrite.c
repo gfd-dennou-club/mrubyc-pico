@@ -15,7 +15,7 @@
   シリアル入力からコマンドを受け取り，対応するコマンド番号を返す．
   write・write_libコマンドの場合は，サイズとCRCパラメータも同時に取得する．
 
-  @param timeout_us タイムアウト時間（マイクロ秒）
+  @param timeout_us タイムアウト時間
   @param size write・write_libコマンドのときに書き込みサイズが設定される．呼び出し側で利用しない場合はNULLを指定可能
   @param crc write・write_libコマンドのときにCRC16（16進表記）の指定があれば設定される．未指定時は-1．呼び出し側で利用しない場合はNULLを指定可能
   @return 下記のコマンド番号
@@ -44,7 +44,7 @@ int mrbwrite_get_cmd (uint32_t timeout_us, uint32_t *size, int32_t *crc) {
       return MRBWRITE_TIMEOUT;
     const uint8_t ch = (uint8_t)(input & 0xFF);
     buffer[i] = ch;
-    if (ch == 0x0a) { // LF (0x0a) が入力されたらコマンド入力終了
+    if (ch == 0x0a) { // LF が入力されたらコマンド入力終了
       break;
     }
   }
