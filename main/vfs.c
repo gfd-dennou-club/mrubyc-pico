@@ -12,7 +12,7 @@
 #include <stdlib.h>
 
 // フラッシュストレージオフセット（プログラムコード後から開始）
-#define FLASH_TARGET_OFFSET (768 * 1024) // 768KBオフセット
+#define FLASH_TARGET_OFFSET (768 * 1024)
 
 // ファイルシステムで使用する変数
 static lfs_t lfs;
@@ -168,7 +168,7 @@ int vfs_read(const char* filename, uint8_t* buffer, uint32_t size) {
   ファイルが存在しない場合はエラーを返す．
 
   @param filename 対象ファイル名
-  @param size ファイルサイズを格納する変数のポインタ（NULLの場合は無視される）
+  @param size ファイルサイズを格納する変数のポインタ
   @return 成功時は0，失敗時は負の値を返す
 */
 int vfs_stat_size(const char* filename, uint32_t* size) {
