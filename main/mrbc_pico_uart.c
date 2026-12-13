@@ -162,6 +162,34 @@ void mrbc_pico_uart_putc_raw(mrb_vm* vm, mrb_value* v, int argc)
   uart_putc_raw(uart, (char)(c & 0xFF));
 }
 
+/*! @brief mrbc_pico_uart_set_break(unit, en) UARTのbreak信号の設定
+
+  @param unit UARTユニット番号（0または1）
+  @param en break信号の有効化フラグ（0: 無効，1: 有効）
+  @return void
+*/
+void mrbc_pico_uart_set_break(mrb_vm* vm, mrb_value* v, int argc)
+{
+  int unit = GET_INT_ARG(1);
+  int en = GET_INT_ARG(2) != 0;
+
+  uart_inst_t *uart = (unit == 0) ? uart0 : uart1;
+  uart_set_break(uart, en);
+}
+
+/*! @brief mrbc_pico_uart_tx_wait_blocking(unit) UARTの送信完了待ち
+
+  @param unit UARTユニット番号（0または1）
+  @return void
+*/
+void mrbc_pico_uart_tx_wait_blocking(mrb_vm* vm, mrb_value* v, int argc)
+{
+  int unit = GET_INT_ARG(1);
+
+  uart_inst_t *uart = (unit == 0) ? uart0 : uart1;
+  uart_tx_wait_blocking(uart);
+}
+
 /** @brief C関数のRubyへの公開
 
   @param vm mruby/c VM
@@ -178,4 +206,6 @@ void mrbc_pico_uart_gem_init(struct VM* vm)
   mrbc_define_method(0, mrbc_class_object, "mrbc_pico_uart_is_writable", mrbc_pico_uart_is_writable);
   mrbc_define_method(0, mrbc_class_object, "mrbc_pico_uart_getc", mrbc_pico_uart_getc);
   mrbc_define_method(0, mrbc_class_object, "mrbc_pico_uart_putc_raw", mrbc_pico_uart_putc_raw);
+  mrbc_define_method(0, mrbc_class_object, "mrbc_pico_uart_set_break", mrbc_pico_uart_set_break);
+  mrbc_define_method(0, mrbc_class_object, "mrbc_pico_uart_tx_wait_blocking", mrbc_pico_uart_tx_wait_blocking);
 }

@@ -57,7 +57,7 @@ void mrbc_pico_adc_read(mrb_vm* vm, mrb_value* v, int argc)
 */
 void mrbc_pico_adc_set_temp_sensor_enabled(mrb_vm* vm, mrb_value* v, int argc)
 {
-  int enabled = GET_INT_ARG(1) != 0; // bool
+  int enabled = GET_INT_ARG(1) != 0;
   adc_set_temp_sensor_enabled(enabled);
 }
 

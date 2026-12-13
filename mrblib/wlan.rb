@@ -49,7 +49,7 @@ class WLAN
   # @param ssid [String] SSID
   # @param password [String] パスワード
   # @param params [Hash] オプション
-  # @option params [Integer] :timeout_ms タイムアウト時間（ミリ秒）
+  # @option params [Integer] :timeout_ms タイムアウト時間
   #
   # @example 無限待機（ESP32互換）
   #   wlan.connect("ssid", "password")

@@ -5,9 +5,9 @@
 #   body = HTTP.get("https://example.com/")
 #   body = HTTP.post("https://api.example.com/data", '{"k":1}')
 class HTTP
-  # 接続タイムアウト（ms）
+  # 接続タイムアウト
   CONNECT_TIMEOUT_MS = 15000
-  # 受信タイムアウト（ms, 1チャンク毎）
+  # 受信タイムアウト（1チャンク毎）
   READ_TIMEOUT_MS    = 10000
 
   # GETリクエスト
