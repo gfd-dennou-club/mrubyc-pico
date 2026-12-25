@@ -21,8 +21,8 @@ class UART
   EVEN = 1  # 偶数パリティ
   ODD = 2   # 奇数パリティ
 
-  # GPIOの機能定数（UART用）
-  GPIO_FUNC_UART = 2 # C: enum gpio_function_rp2040 { GPIO_FUNC_UART = 2 }
+  # GPIOの機能定数
+  GPIO_FUNC_UART = 2
 
   attr_reader :unit, :baudrate, :data_bits, :stop_bits, :parity
 
@@ -38,9 +38,9 @@ class UART
   # @param txd_pin [Integer] TxDピン番号（オプション）
   # @param rxd_pin [Integer] RxDピン番号（オプション）
   #
-  # RP2040 UART対応ピン:
-  #   UART0: TX=0,12,16,28  RX=1,13,17,29
-  #   UART1: TX=4,8,20,24   RX=5,9,21,25
+  # RP2040/RP2350 UART対応ピン（ボードが使用するGPIO23〜25,29を除く）:
+  #   UART0: TX=0,12,16,28  RX=1,13,17
+  #   UART1: TX=4,8,20      RX=5,9,21
   #
   # @example
   #   uart1 = UART.new(1)
@@ -48,14 +48,13 @@ class UART
   #   # ユニット1のUARTデバイスをボーレート19200bps，偶数パリティで使用
   #   uart2 = UART.new(1, baudrate: 19200, parity: UART::EVEN)
   def initialize(id = nil, baudrate: 9600, baud: nil, data_bits: 8, stop_bits: 1, parity: NONE, unit: nil, txd_pin: nil, rxd_pin: nil)
-    @unit = (unit || id || 1).to_i  # デフォルトはUART1（UART0はmrbwriteで使用中）
+    @unit = (unit || id || 1).to_i
     @baudrate = (baud || baudrate).to_i
     @data_bits = data_bits.to_i.clamp(5, 8)
     @stop_bits = stop_bits.to_i.clamp(1, 2)
     @parity = parity.to_i.clamp(0, 2)
 
     # デフォルトピンの設定
-    # RP2040: UART0 => GP0(TX), GP1(RX), UART1 => GP4(TX), GP5(RX)
     if @unit == 0
       @txd_pin = txd_pin || 0
       @rxd_pin = rxd_pin || 1
@@ -68,7 +67,7 @@ class UART
     actual_baud = mrbc_pico_uart_init(@unit, @baudrate)
     @baudrate = actual_baud
 
-    # フロー制御を無効化（uart_init後の状態が不定のため）
+    # フロー制御を無効化
     mrbc_pico_uart_set_hw_flow(@unit, 0, 0)
 
     # UARTフォーマット設定
@@ -91,12 +90,14 @@ class UART
   # @example
   #   uart1.setmode(baudrate: 38400)
   def setmode(baudrate: nil, data_bits: nil, stop_bits: nil, parity: nil)
+    # UARTボーレート設定
     if baudrate
       @baudrate = baudrate.to_i
       actual_baud = mrbc_pico_uart_set_baudrate(@unit, @baudrate)
       @baudrate = actual_baud
     end
 
+    # UARTフォーマット設定
     if data_bits || stop_bits || parity
       @data_bits = data_bits.to_i.clamp(5, 8) if data_bits
       @stop_bits = stop_bits.to_i.clamp(1, 2) if stop_bits
@@ -125,7 +126,7 @@ class UART
 
   # UARTへのデータの書き込み（ブロッキング）
   #
-  # @param string [String, Array<Integer>] 書き込むデータ（文字列または配列）
+  # @param string [String, Array<Integer>] 書き込むデータ
   #
   # @return [Integer] 書き込んだバイト数
   #

@@ -10,8 +10,8 @@
 #   sleep(5)
 #   pwm.duty(0)
 class PWM
-  GPIO_FUNC_PWM = 4 # C: enum gpio_function_rp2040 { GPIO_FUNC_PWM = 4 }
-  CLOCK_INDEX_CLK_SYS = 5 # C: enum clock_index { clk_sys = 5 }
+  GPIO_FUNC_PWM = 4
+  CLOCK_INDEX_CLK_SYS = 5
 
   # PWMインスタンスの初期化
   #
@@ -65,7 +65,7 @@ class PWM
       return
     end
 
-    # クロック周波数を取得（デフォルトは125MHz）
+    # クロック周波数を取得
     clk_sys = mrbc_pico_clock_get_hz(CLOCK_INDEX_CLK_SYS)
     clk_sys = clk_sys > 0 ? clk_sys : 125000000
 
@@ -98,7 +98,7 @@ class PWM
   #
   # 周期は周波数の逆数で計算され，0以下の場合は出力を停止する．
   #
-  # @param micro_sec [Integer, Float] 周期（マイクロ秒）
+  # @param micro_sec [Integer, Float] 周期
   #
   # @example
   #   pwm.period_us(1000)  # 1000μs（1kHz）の周期
@@ -109,7 +109,7 @@ class PWM
 
   # PWMパルス幅をマイクロ秒単位で設定
   #
-  # @param micro_sec [Integer, Float] パルス幅（マイクロ秒）
+  # @param micro_sec [Integer, Float] パルス幅
   #
   # @example
   #   pwm.pulse_width_us(500)  # 500μsのパルス幅

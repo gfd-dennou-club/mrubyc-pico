@@ -100,7 +100,7 @@ static void mrbc_pico_cyw43_wifi_connect_blocking(mrb_vm* vm, mrb_value* v, int 
 
   @param ssid SSID文字列
   @param password パスワード文字列
-  @param timeout_ms タイムアウト時間（ミリ秒）
+  @param timeout_ms タイムアウト時間
   @return void
 */
 static void mrbc_pico_cyw43_wifi_connect_timeout_ms(mrb_vm* vm, mrb_value* v, int argc)
